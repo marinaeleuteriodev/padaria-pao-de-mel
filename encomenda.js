@@ -29,19 +29,27 @@ function validar(p, hoje) {
   return erros;
 }
 
+// Pares [rótulo, valor] usados no resumo da tela e na mensagem.
+function itensResumo(p) {
+  const itens = [
+    ['Nome', p.nome.trim()],
+    ['Telefone', p.telefone.trim()],
+    ['Sabor', p.sabor],
+    ['Tamanho', p.tamanho],
+    ['Retirada na loja', p.data.split('-').reverse().join('/')],
+  ];
+  if (p.observacoes.trim()) itens.push(['Observações', p.observacoes.trim()]);
+  return itens;
+}
+
 function montarMensagem(p) {
-  const linhas = [
+  return [
     'Olá! Quero encomendar um bolo.',
     '',
-    `Nome: ${p.nome.trim()}`,
-    `Telefone: ${p.telefone.trim()}`,
-    `Sabor: ${p.sabor}`,
-    `Tamanho: ${p.tamanho}`,
-    `Retirada na loja: ${p.data.split('-').reverse().join('/')}`,
-  ];
-  if (p.observacoes.trim()) linhas.push(`Observações: ${p.observacoes.trim()}`);
-  linhas.push('', 'Pagamento na retirada.');
-  return linhas.join('\n');
+    ...itensResumo(p).map(([rotulo, valor]) => `${rotulo}: ${valor}`),
+    '',
+    'Pagamento na retirada.',
+  ].join('\n');
 }
 
 function linkWhatsApp(p) {
@@ -55,8 +63,11 @@ if (typeof document !== 'undefined') {
   atualizarMinimo();
   form.elements.data.addEventListener('focus', atualizarMinimo);
 
-  form.addEventListener('submit', (evento) => {
-    evento.preventDefault();
+  const resumo = document.getElementById('resumo');
+  const titulo = document.getElementById('resumo-titulo');
+
+  // Lê o formulário, mostra os erros e devolve o pedido só se estiver válido.
+  function lerPedido() {
     const pedido = Object.fromEntries(campos.map((c) => [c, form.elements[c].value]));
     const erros = validar(pedido, new Date());
     for (const campo of campos.slice(0, -1)) {
@@ -68,13 +79,49 @@ if (typeof document !== 'undefined') {
     if (primeiro) {
       const alvo = form.elements[primeiro];
       (primeiro === 'tamanho' ? alvo[0] : alvo).focus();
-      return;
+      return null;
     }
+    return pedido;
+  }
+
+  function mostrarResumo(visivel) {
+    form.hidden = visivel;
+    resumo.hidden = !visivel;
+  }
+
+  form.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const pedido = lerPedido();
+    if (!pedido) return;
+    document.getElementById('resumo-itens').replaceChildren(
+      ...itensResumo(pedido).flatMap(([rotulo, valor]) => {
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = rotulo;
+        dd.textContent = valor;
+        return [dt, dd];
+      }),
+    );
+    mostrarResumo(true);
+    titulo.focus();
+  });
+
+  document.getElementById('editar').addEventListener('click', () => {
+    mostrarResumo(false);
+    form.elements.nome.focus();
+  });
+
+  document.getElementById('confirmar').addEventListener('click', () => {
+    // Valida de novo: o prazo pode ter vencido com o resumo aberto.
+    mostrarResumo(false);
+    const pedido = lerPedido();
+    if (!pedido) return;
+    mostrarResumo(true);
     // Navegar na mesma aba evita o bloqueio de pop-up no celular.
     window.location.href = linkWhatsApp(pedido);
   });
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { dataMinima, validar, montarMensagem, linkWhatsApp };
+  module.exports = { dataMinima, validar, itensResumo, montarMensagem, linkWhatsApp };
 }
