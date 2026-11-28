@@ -30,3 +30,12 @@ test('link leva ao número da padaria com a mensagem codificada', () => {
     assert.ok(texto.includes(parte), parte);
 });
 test('sem observações, a linha não aparece', () => assert.ok(!e.montarMensagem(ok).includes('Observações')));
+test('resumo mostra os dados do pedido com a data em dd/mm/aaaa', () => {
+  assert.deepStrictEqual(e.itensResumo({ ...ok, nome: ' Ana ', observacoes: ' Sem lactose ' }), [
+    ['Nome', 'Ana'], ['Telefone', '(32) 99999-0000'], ['Sabor', 'Fubá'], ['Tamanho', 'M'],
+    ['Retirada na loja', '30/11/2026'], ['Observações', 'Sem lactose'],
+  ]);
+});
+test('resumo sem observações não mostra a linha', () => {
+  assert.ok(!e.itensResumo({ ...ok, observacoes: '  ' }).some(([rotulo]) => rotulo === 'Observações'));
+});
