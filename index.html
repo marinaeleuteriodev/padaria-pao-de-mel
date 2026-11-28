@@ -48,8 +48,16 @@
       <textarea id="observacoes" name="observacoes" rows="3" maxlength="300"></textarea>
 
       <button type="submit">Enviar pelo WhatsApp</button>
-      <p>O WhatsApp abre com a mensagem pronta. Toque em enviar para concluir o pedido.</p>
+      <p>Você confere o resumo do pedido antes de abrir o WhatsApp.</p>
     </form>
+
+    <section id="resumo" aria-labelledby="resumo-titulo" hidden>
+      <h2 id="resumo-titulo" tabindex="-1">Confira seu pedido</h2>
+      <dl id="resumo-itens"></dl>
+      <button type="button" id="editar" class="secundario">Editar</button>
+      <button type="button" id="confirmar">Confirmar e enviar</button>
+      <p>O WhatsApp abre com a mensagem pronta. Toque em enviar para concluir o pedido.</p>
+    </section>
   </main>
   <script src="encomenda.js"></script>
 </body>
