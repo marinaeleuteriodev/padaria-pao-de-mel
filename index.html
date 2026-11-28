@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encomendas — Padaria Pão de Mel</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <h1>Padaria Pão de Mel</h1>
+    <p>Encomende seu bolo com <strong>2 dias de antecedência</strong>. Retirada e pagamento na loja.</p>
+    <noscript><p>Ative o JavaScript ou chame a padaria no WhatsApp: (32) 98812-3625.</p></noscript>
+
+    <form id="encomenda" novalidate>
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome" autocomplete="name" aria-describedby="erro-nome">
+      <p class="erro" id="erro-nome" role="alert"></p>
+
+      <label for="telefone">Telefone com DDD</label>
+      <input id="telefone" name="telefone" type="tel" autocomplete="tel" aria-describedby="erro-telefone">
+      <p class="erro" id="erro-telefone" role="alert"></p>
+
+      <label for="sabor">Sabor</label>
+      <select id="sabor" name="sabor" aria-describedby="erro-sabor">
+        <option value="">Escolha o sabor</option>
+        <option>Laranja</option>
+        <option>Cenoura</option>
+        <option>Chocolate</option>
+        <option>Frutas Vermelhas</option>
+        <option>Fubá</option>
+      </select>
+      <p class="erro" id="erro-sabor" role="alert"></p>
+
+      <fieldset id="tamanho" aria-describedby="erro-tamanho">
+        <legend>Tamanho</legend>
+        <label><input type="radio" name="tamanho" value="P"> P</label>
+        <label><input type="radio" name="tamanho" value="M"> M</label>
+        <label><input type="radio" name="tamanho" value="G"> G</label>
+      </fieldset>
+      <p class="erro" id="erro-tamanho" role="alert"></p>
+
+      <label for="data">Data de retirada</label>
+      <input id="data" name="data" type="date" aria-describedby="erro-data">
+      <p class="erro" id="erro-data" role="alert"></p>
+
+      <label for="observacoes">Observações (opcional)</label>
+      <textarea id="observacoes" name="observacoes" rows="3" maxlength="300"></textarea>
+
+      <button type="submit">Enviar pelo WhatsApp</button>
+      <p>O WhatsApp abre com a mensagem pronta. Toque em enviar para concluir o pedido.</p>
+    </form>
+  </main>
+  <script src="encomenda.js"></script>
+</body>
+</html>

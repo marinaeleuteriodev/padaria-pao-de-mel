@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.4; background: #fff8ee; color: #3a2415; }
+main { max-width: 28rem; margin: 0 auto; padding: 1rem; }
+h1 { color: #8a4b12; font-size: 1.6rem; }
+label, legend { display: block; font-weight: 600; margin-bottom: .25rem; }
+input, select, textarea, button { font: inherit; }
+input:not([type="radio"]), select, textarea { width: 100%; min-height: 3rem; padding: .6rem; border: 1px solid #a98a70; border-radius: .5rem; background: #fff; color: inherit; }
+fieldset { display: flex; gap: .5rem; border: 0; margin: 0; padding: 0; }
+fieldset label { flex: 1; display: flex; justify-content: center; align-items: center; gap: .5rem; min-height: 3rem; border: 1px solid #a98a70; border-radius: .5rem; background: #fff; }
+[aria-invalid="true"]:not(fieldset), fieldset[aria-invalid="true"] label { border-color: #b3261e; }
+.erro { color: #b3261e; margin: .25rem 0 1rem; min-height: 1.4em; }
+textarea { margin-bottom: 1.25rem; }
+button { width: 100%; min-height: 3.25rem; border: 0; border-radius: .5rem; background: #0b6b3a; color: #fff; font-weight: 700; }
